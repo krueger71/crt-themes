@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { toThemeJson } from './theme';
+import { generateTheme, isTranslucent, toThemeJson } from './theme';
 import { workbenchClassification } from './classification';
 
 const root = path.resolve(__dirname, '..');
@@ -11,11 +11,11 @@ const themes: Record<string, { type: 'dark' | 'light'; fg: string; bg: string }>
 // Coverage check: every key VS Code exposes should be classified, so no
 // default colors bleed through the monochrome design.
 const colorKeysPath = path.join(root, 'src', 'colorKeys.txt');
-const knownKeys = fs.readFileSync(colorKeysPath, 'utf8')
+const keyLines = fs.readFileSync(colorKeysPath, 'utf8')
     .split('\n')
     .map(l => l.trim())
-    .filter(l => l && !l.startsWith('//'))
-    .map(l => l.split(/\s+/)[0]);
+    .filter(l => l && !l.startsWith('//'));
+const knownKeys = keyLines.map(l => l.split(/\s+/)[0]);
 const unclassified = knownKeys.filter(k => !(k in workbenchClassification));
 if (unclassified.length > 0) {
     console.warn(`⚠ ${unclassified.length} workbench color keys are not classified:`);
@@ -34,6 +34,31 @@ if (unknown.length > 0) {
     console.warn(`⚠ ${unknown.length} classified keys are unknown to VS Code (typo, or removed upstream):`);
     for (const k of unknown) {
         console.warn(`    ${k}`);
+    }
+}
+
+// VS Code requires some keys to be translucent, because they paint over content
+// such as text and other decorations. A solid value hides that content, and in
+// CRT Custom it also shows as a validation error in the user's settings.json.
+// `npm run sync-classification` can guess a solid role for a new key, so this
+// checks what each palette actually generates rather than trusting the table.
+const translucentKeys = keyLines
+    .filter(l => l.includes('// [translucent] '))
+    .map(l => l.split(/\s+/)[0]);
+const solid = new Map<string, string[]>();
+for (const [name, cfg] of Object.entries(themes)) {
+    const { workbenchColors } = generateTheme({ bg: cfg.bg, fg: cfg.fg });
+    for (const key of translucentKeys) {
+        const value = workbenchColors[key];
+        if (value !== undefined && !isTranslucent(value)) {
+            solid.set(key, [...(solid.get(key) ?? []), `${name} ${value}`]);
+        }
+    }
+}
+if (solid.size > 0) {
+    console.warn(`⚠ ${solid.size} workbench color keys must be translucent but are solid:`);
+    for (const [key, where] of solid) {
+        console.warn(`    ${key} (role ${workbenchClassification[key]}): ${where.join(', ')}`);
     }
 }
 

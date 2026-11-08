@@ -1,7 +1,7 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
 import { applyCustomTheme, needsFirstWriteWarning } from '../extension';
-import { deriveTokens, normalizeHex } from '../theme';
+import { deriveTokens, isTranslucent, normalizeHex } from '../theme';
 
 const THEME_KEY = '[CRT Custom]';
 const SECTIONS = [
@@ -110,6 +110,20 @@ suite('Inverted surfaces', () => {
 		const t = deriveTokens({ fg: '#0f0f0f', bg: '#f0f0f0' });
 		assert.strictEqual(t.fgPrimary, '#0f0f0f');
 		assert.strictEqual(t.invertFg, '#f0f0f0');
+	});
+});
+
+suite('Translucency check', () => {
+	test('accepts an alpha below full', () => {
+		for (const ok of ['#ffb00036', '#00000000', '#FFB000FE', '#fff8']) {
+			assert.ok(isTranslucent(ok), `should accept ${ok}`);
+		}
+	});
+
+	test('rejects a solid color, or an alpha of full', () => {
+		for (const bad of ['#ffb000', '#fff', '#ffb000ff', '#ffb000FF', '#ffff', 'red']) {
+			assert.ok(!isTranslucent(bad), `should reject ${bad}`);
+		}
 	});
 });
 

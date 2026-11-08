@@ -1,5 +1,6 @@
 // VS Code workbench color tokens — 992 keys (11 deprecated keys skipped)
-// VS Code 1.145.2, generated 2026-11-08T11:35:11.661Z by `npm run extract-color-keys`
+// VS Code 1.145.2, generated 2026-11-08T14:15:05.099Z by `npm run extract-color-keys`
+// [translucent] marks a key VS Code requires to have an alpha below full. The build warns about a solid value on one.
 
 actionBar.toggledBackground                                  // Background color for toggled action items in action bar.
 activeSessionView.background                                 // Background color of an active session view in the agent sessions window.
@@ -93,19 +94,19 @@ chat.avatarForeground                                        // The foreground c
 chat.checkpointSeparator                                     // Chat checkpoint separator color.
 chat.dictationActiveMicGlow                                  // Accent color of the glow shown on the microphone while dictation is listening.
 chat.editedFileForeground                                    // The foreground color of a chat edited file in the edited file list.
-chat.findMatchBackground                                     // Background color of the current search match in a chat transcript.
-chat.findMatchHighlightBackground                            // Background color of the other search matches in a chat transcript. The color must not be opaque so as not to hide underlying content.
+chat.findMatchBackground                                     // [translucent] Background color of the current search match in a chat transcript.
+chat.findMatchHighlightBackground                            // [translucent] Background color of the other search matches in a chat transcript. The color must not be opaque so as not to hide underlying content.
 chat.fusionBadgeGradientEnd                                  // End color of the gradient border of the Copilot Fusion badge (discount or Recommended) in the model picker.
 chat.fusionBadgeGradientStart                                // Start color of the gradient border of the Copilot Fusion badge (discount or Recommended) in the model picker.
 chat.inputWorkingBorderColor1                                // Accent color of the animated chat input border shown while a request is in flight.
-chat.linesAddedForeground                                    // Foreground color of lines added in chat code block pill.
-chat.linesRemovedForeground                                  // Foreground color of lines removed in chat code block pill.
+chat.linesAddedForeground                                    // [translucent] Foreground color of lines added in chat code block pill.
+chat.linesRemovedForeground                                  // [translucent] Foreground color of lines removed in chat code block pill.
 chat.mcpCompatibilityWarningForeground                       // Foreground color for MCP server compatibility warnings.
 chat.requestBackground                                       // The background color of a chat request.
 chat.requestBorder                                           // The border color of a chat request.
-chat.requestBubbleBackground                                 // Background color of the chat request bubble.
-chat.requestBubbleHoverBackground                            // Background color of the chat request bubble on hover.
-chat.requestCodeBorder                                       // Border color of code blocks within the chat request bubble.
+chat.requestBubbleBackground                                 // [translucent] Background color of the chat request bubble.
+chat.requestBubbleHoverBackground                            // [translucent] Background color of the chat request bubble on hover.
+chat.requestCodeBorder                                       // [translucent] Border color of code blocks within the chat request bubble.
 chat.sessionStateIndicator.inProgressBorder                  // Border color of a Chat Editor with a request in progress.
 chat.sessionStateIndicator.needsInputBorder                  // Border color of a Chat Editor that needs attention.
 chat.sessionStateIndicator.unvisitedBorder                   // Border color of a Chat Editor with an unvisited completion.
@@ -113,8 +114,8 @@ chat.slashCommandBackground                                  // The background c
 chat.slashCommandForeground                                  // The foreground color of a chat slash command.
 chat.statusBackground                                        // The background color of status elements in chat.
 chat.thinkingShimmer                                         // Shimmer highlight for thinking/working labels.
-chat.voiceGlowBaseColor                                      // Base accent for the connected Voice Mode ambient glow.
-chat.voiceListeningGlow                                      // Accent color of the Voice Mode glow while connected, including listening and speaking. Derived from chat.voiceGlowBaseColor when unset.
+chat.voiceGlowBaseColor                                      // [translucent] Base accent for the connected Voice Mode ambient glow.
+chat.voiceListeningGlow                                      // [translucent] Accent color of the Voice Mode glow while connected, including listening and speaking. Derived from chat.voiceGlowBaseColor when unset.
 chat.workingProgressInsidersIconForeground                   // Foreground color of the Insiders VS Code icon in the chat working progress indicator.
 chat.workingProgressStableIconForeground                     // Foreground color of the Stable VS Code icon in the chat working progress indicator.
 checkbox.background                                          // Background color of checkbox widget.
@@ -129,7 +130,7 @@ commandCenter.activeBorder                                   // Active border co
 commandCenter.activeForeground                               // Active foreground color of the command center
 commandCenter.background                                     // Background color of the command center
 commandCenter.border                                         // Border color of the command center
-commandCenter.debuggingBackground                            // Command center background color when a program is being debugged
+commandCenter.debuggingBackground                            // [translucent] Command center background color when a program is being debugged
 commandCenter.foreground                                     // Foreground color of the command center
 commandCenter.inactiveBorder                                 // Border color of the command center when the window is inactive
 commandCenter.inactiveForeground                             // Foreground color of the command center when the window is inactive
@@ -182,13 +183,13 @@ debugView.valueChangedHighlight                              // Color used to hi
 descriptionForeground                                        // Foreground color for description text providing additional information, for example for a label.
 diffEditor.border                                            // Border color between the two text editors.
 diffEditor.diagonalFill                                      // Color of the diff editor's diagonal fill. The diagonal fill is used in side-by-side diff views.
-diffEditor.insertedLineBackground                            // Background color for lines that got inserted. The color must not be opaque so as not to hide underlying decorations.
-diffEditor.insertedTextBackground                            // Background color for text that got inserted. The color must not be opaque so as not to hide underlying decorations.
+diffEditor.insertedLineBackground                            // [translucent] Background color for lines that got inserted. The color must not be opaque so as not to hide underlying decorations.
+diffEditor.insertedTextBackground                            // [translucent] Background color for text that got inserted. The color must not be opaque so as not to hide underlying decorations.
 diffEditor.insertedTextBorder                                // Outline color for the text that got inserted.
 diffEditor.move.border                                       // The border color for text that got moved in the diff editor.
 diffEditor.moveActive.border                                 // The active border color for text that got moved in the diff editor.
-diffEditor.removedLineBackground                             // Background color for lines that got removed. The color must not be opaque so as not to hide underlying decorations.
-diffEditor.removedTextBackground                             // Background color for text that got removed. The color must not be opaque so as not to hide underlying decorations.
+diffEditor.removedLineBackground                             // [translucent] Background color for lines that got removed. The color must not be opaque so as not to hide underlying decorations.
+diffEditor.removedTextBackground                             // [translucent] Background color for text that got removed. The color must not be opaque so as not to hide underlying decorations.
 diffEditor.removedTextBorder                                 // Outline color for text that got removed.
 diffEditor.unchangedCodeBackground                           // The background color of unchanged code in the diff editor.
 diffEditor.unchangedRegionBackground                         // The background color of unchanged blocks in the diff editor.
@@ -209,42 +210,42 @@ editor.compositionBorder                                     // The border color
 editor.findMatchBackground                                   // Color of the current search match.
 editor.findMatchBorder                                       // Border color of the current search match.
 editor.findMatchForeground                                   // Text color of the current search match.
-editor.findMatchHighlightBackground                          // Color of the other search matches. The color must not be opaque so as not to hide underlying decorations.
+editor.findMatchHighlightBackground                          // [translucent] Color of the other search matches. The color must not be opaque so as not to hide underlying decorations.
 editor.findMatchHighlightBorder                              // Border color of the other search matches.
-editor.findMatchHighlightForeground                          // Foreground color of the other search matches.
-editor.findRangeHighlightBackground                          // Color of the range limiting the search. The color must not be opaque so as not to hide underlying decorations.
-editor.findRangeHighlightBorder                              // Border color of the range limiting the search. The color must not be opaque so as not to hide underlying decorations.
+editor.findMatchHighlightForeground                          // [translucent] Foreground color of the other search matches.
+editor.findRangeHighlightBackground                          // [translucent] Color of the range limiting the search. The color must not be opaque so as not to hide underlying decorations.
+editor.findRangeHighlightBorder                              // [translucent] Border color of the range limiting the search. The color must not be opaque so as not to hide underlying decorations.
 editor.focusedStackFrameHighlightBackground                  // Background color for the highlight of line at focused stack frame position.
-editor.foldBackground                                        // Background color behind folded ranges. The color must not be opaque so as not to hide underlying decorations.
+editor.foldBackground                                        // [translucent] Background color behind folded ranges. The color must not be opaque so as not to hide underlying decorations.
 editor.foldPlaceholderForeground                             // Color of the collapsed text after the first line of a folded range.
 editor.foreground                                            // Editor default foreground color.
-editor.hoverHighlightBackground                              // Highlight below the word for which a hover is shown. The color must not be opaque so as not to hide underlying decorations.
+editor.hoverHighlightBackground                              // [translucent] Highlight below the word for which a hover is shown. The color must not be opaque so as not to hide underlying decorations.
 editor.inactiveLineHighlightBackground                       // Background color for the highlight of line at the cursor position when the editor is not focused.
-editor.inactiveSelectionBackground                           // Color of the selection in an inactive editor. The color must not be opaque so as not to hide underlying decorations.
+editor.inactiveSelectionBackground                           // [translucent] Color of the selection in an inactive editor. The color must not be opaque so as not to hide underlying decorations.
 editor.inlineValuesBackground                                // Color for the debug inline value background.
 editor.inlineValuesForeground                                // Color for the debug inline value text.
 editor.lineHighlightBackground                               // Background color for the highlight of line at the cursor position.
 editor.lineHighlightBorder                                   // Background color for the border around the line at the cursor position.
 editor.linkedEditingBackground                               // Background color when the editor auto renames on type.
 editor.placeholder.foreground                                // Foreground color of the placeholder text in the editor.
-editor.rangeHighlightBackground                              // Background color of highlighted ranges, like by quick open and find features. The color must not be opaque so as not to hide underlying decorations.
+editor.rangeHighlightBackground                              // [translucent] Background color of highlighted ranges, like by quick open and find features. The color must not be opaque so as not to hide underlying decorations.
 editor.rangeHighlightBorder                                  // Background color of the border around highlighted ranges.
 editor.selectionBackground                                   // Color of the editor selection.
 editor.selectionForeground                                   // Color of the selected text for high contrast.
-editor.selectionHighlightBackground                          // Color for regions with the same content as the selection. The color must not be opaque so as not to hide underlying decorations.
+editor.selectionHighlightBackground                          // [translucent] Color for regions with the same content as the selection. The color must not be opaque so as not to hide underlying decorations.
 editor.selectionHighlightBorder                              // Border color for regions with the same content as the selection.
 editor.snippetFinalTabstopHighlightBackground                // Highlight background color of the final tabstop of a snippet.
 editor.snippetFinalTabstopHighlightBorder                    // Highlight border color of the final tabstop of a snippet.
 editor.snippetTabstopHighlightBackground                     // Highlight background color of a snippet tabstop.
 editor.snippetTabstopHighlightBorder                         // Highlight border color of a snippet tabstop.
 editor.stackFrameHighlightBackground                         // Background color for the highlight of line at the top stack frame position.
-editor.symbolHighlightBackground                             // Background color of highlighted symbol, like for go to definition or go next/previous symbol. The color must not be opaque so as not to hide underlying decorations.
+editor.symbolHighlightBackground                             // [translucent] Background color of highlighted symbol, like for go to definition or go next/previous symbol. The color must not be opaque so as not to hide underlying decorations.
 editor.symbolHighlightBorder                                 // Background color of the border around highlighted symbols.
-editor.wordHighlightBackground                               // Background color of a symbol during read-access, like reading a variable. The color must not be opaque so as not to hide underlying decorations.
+editor.wordHighlightBackground                               // [translucent] Background color of a symbol during read-access, like reading a variable. The color must not be opaque so as not to hide underlying decorations.
 editor.wordHighlightBorder                                   // Border color of a symbol during read-access, like reading a variable.
-editor.wordHighlightStrongBackground                         // Background color of a symbol during write-access, like writing to a variable. The color must not be opaque so as not to hide underlying decorations.
+editor.wordHighlightStrongBackground                         // [translucent] Background color of a symbol during write-access, like writing to a variable. The color must not be opaque so as not to hide underlying decorations.
 editor.wordHighlightStrongBorder                             // Border color of a symbol during write-access, like writing to a variable.
-editor.wordHighlightTextBackground                           // Background color of a textual occurrence for a symbol. The color must not be opaque so as not to hide underlying decorations.
+editor.wordHighlightTextBackground                           // [translucent] Background color of a textual occurrence for a symbol. The color must not be opaque so as not to hide underlying decorations.
 editor.wordHighlightTextBorder                               // Border color of a textual occurrence for a symbol.
 editorActionList.background                                  // Action List background color.
 editorActionList.focusBackground                             // Action List background color for the focused item.
@@ -280,7 +281,7 @@ editorCommentsWidget.resolvedBorder                          // Color of borders
 editorCommentsWidget.unresolvedBorder                        // Color of borders and arrow for unresolved comments.
 editorCursor.background                                      // The background color of the editor cursor. Allows customizing the color of a character overlapped by a block cursor.
 editorCursor.foreground                                      // Color of the editor cursor.
-editorError.background                                       // Background color of error text in the editor. The color must not be opaque so as not to hide underlying decorations.
+editorError.background                                       // [translucent] Background color of error text in the editor. The color must not be opaque so as not to hide underlying decorations.
 editorError.border                                           // If set, color of double underlines for errors in the editor.
 editorError.foreground                                       // Foreground color of error squigglies in the editor.
 editorGhostText.background                                   // Background color of the ghost text in the editor.
@@ -331,7 +332,7 @@ editorIndentGuide.background3                                // Color of the edi
 editorIndentGuide.background4                                // Color of the editor indentation guides (4).
 editorIndentGuide.background5                                // Color of the editor indentation guides (5).
 editorIndentGuide.background6                                // Color of the editor indentation guides (6).
-editorInfo.background                                        // Background color of info text in the editor. The color must not be opaque so as not to hide underlying decorations.
+editorInfo.background                                        // [translucent] Background color of info text in the editor. The color must not be opaque so as not to hide underlying decorations.
 editorInfo.border                                            // If set, color of double underlines for infos in the editor.
 editorInfo.foreground                                        // Foreground color of info squigglies in the editor.
 editorInlayHint.background                                   // Background color of inline hints
@@ -370,18 +371,18 @@ editorOverviewRuler.commonContentForeground                  // Common ancestor 
 editorOverviewRuler.currentContentForeground                 // Current overview ruler foreground for inline merge-conflicts.
 editorOverviewRuler.deletedForeground                        // Overview ruler marker color for deleted content.
 editorOverviewRuler.errorForeground                          // Overview ruler marker color for errors.
-editorOverviewRuler.findMatchForeground                      // Overview ruler marker color for find matches. The color must not be opaque so as not to hide underlying decorations.
+editorOverviewRuler.findMatchForeground                      // [translucent] Overview ruler marker color for find matches. The color must not be opaque so as not to hide underlying decorations.
 editorOverviewRuler.incomingContentForeground                // Incoming overview ruler foreground for inline merge-conflicts.
 editorOverviewRuler.infoForeground                           // Overview ruler marker color for infos.
 editorOverviewRuler.inlineChatInserted                       // Overview ruler marker color for inline chat inserted content.
 editorOverviewRuler.inlineChatRemoved                        // Overview ruler marker color for inline chat removed content.
 editorOverviewRuler.modifiedForeground                       // Overview ruler marker color for modified content.
-editorOverviewRuler.rangeHighlightForeground                 // Overview ruler marker color for range highlights. The color must not be opaque so as not to hide underlying decorations.
-editorOverviewRuler.selectionHighlightForeground             // Overview ruler marker color for selection highlights. The color must not be opaque so as not to hide underlying decorations.
+editorOverviewRuler.rangeHighlightForeground                 // [translucent] Overview ruler marker color for range highlights. The color must not be opaque so as not to hide underlying decorations.
+editorOverviewRuler.selectionHighlightForeground             // [translucent] Overview ruler marker color for selection highlights. The color must not be opaque so as not to hide underlying decorations.
 editorOverviewRuler.warningForeground                        // Overview ruler marker color for warnings.
-editorOverviewRuler.wordHighlightForeground                  // Overview ruler marker color for symbol highlights. The color must not be opaque so as not to hide underlying decorations.
-editorOverviewRuler.wordHighlightStrongForeground            // Overview ruler marker color for write-access symbol highlights. The color must not be opaque so as not to hide underlying decorations.
-editorOverviewRuler.wordHighlightTextForeground              // Overview ruler marker color of a textual occurrence for a symbol. The color must not be opaque so as not to hide underlying decorations.
+editorOverviewRuler.wordHighlightForeground                  // [translucent] Overview ruler marker color for symbol highlights. The color must not be opaque so as not to hide underlying decorations.
+editorOverviewRuler.wordHighlightStrongForeground            // [translucent] Overview ruler marker color for write-access symbol highlights. The color must not be opaque so as not to hide underlying decorations.
+editorOverviewRuler.wordHighlightTextForeground              // [translucent] Overview ruler marker color of a textual occurrence for a symbol. The color must not be opaque so as not to hide underlying decorations.
 editorPane.background                                        // Background color of the editor pane visible on the left and right side of the centered editor layout.
 editorRuler.foreground                                       // Color of the editor rulers.
 editorStickyScroll.background                                // Background color of sticky scroll in the editor
@@ -403,7 +404,7 @@ editorUnicodeHighlight.background                            // Background color
 editorUnicodeHighlight.border                                // Border color used to highlight unicode characters.
 editorUnnecessaryCode.border                                 // Border color of unnecessary (unused) source code in the editor.
 editorUnnecessaryCode.opacity                                // Opacity of unnecessary (unused) source code in the editor. For example, "#000000c0" will render the code with 75% opacity. For high contrast themes, use the 'editorUnnecessaryCode.border' theme color to underline unnecessary code instead of fading it out.
-editorWarning.background                                     // Background color of warning text in the editor. The color must not be opaque so as not to hide underlying decorations.
+editorWarning.background                                     // [translucent] Background color of warning text in the editor. The color must not be opaque so as not to hide underlying decorations.
 editorWarning.border                                         // If set, color of double underlines for warnings in the editor.
 editorWarning.foreground                                     // Foreground color of warning squigglies in the editor.
 editorWhitespace.foreground                                  // Color of whitespace characters in the editor.
@@ -464,14 +465,14 @@ inlineEdit.gutterIndicator.secondaryForeground               // Foreground color
 inlineEdit.gutterIndicator.successfulBackground              // Background color for the successful inline edit gutter indicator.
 inlineEdit.gutterIndicator.successfulBorder                  // Border color for the successful inline edit gutter indicator.
 inlineEdit.gutterIndicator.successfulForeground              // Foreground color for the successful inline edit gutter indicator.
-inlineEdit.modifiedBackground                                // Background color for the modified text in inline edits.
+inlineEdit.modifiedBackground                                // [translucent] Background color for the modified text in inline edits.
 inlineEdit.modifiedBorder                                    // Border color for the modified text in inline edits.
-inlineEdit.modifiedChangedLineBackground                     // Background color for the changed lines in the modified text of inline edits.
-inlineEdit.modifiedChangedTextBackground                     // Overlay color for the changed text in the modified text of inline edits.
-inlineEdit.originalBackground                                // Background color for the original text in inline edits.
+inlineEdit.modifiedChangedLineBackground                     // [translucent] Background color for the changed lines in the modified text of inline edits.
+inlineEdit.modifiedChangedTextBackground                     // [translucent] Overlay color for the changed text in the modified text of inline edits.
+inlineEdit.originalBackground                                // [translucent] Background color for the original text in inline edits.
 inlineEdit.originalBorder                                    // Border color for the original text in inline edits.
-inlineEdit.originalChangedLineBackground                     // Background color for the changed lines in the original text of inline edits.
-inlineEdit.originalChangedTextBackground                     // Overlay color for the changed text in the original text of inline edits.
+inlineEdit.originalChangedLineBackground                     // [translucent] Background color for the changed lines in the original text of inline edits.
+inlineEdit.originalChangedTextBackground                     // [translucent] Overlay color for the changed text in the original text of inline edits.
 inlineEdit.tabWillAcceptModifiedBorder                       // Modified border color for the inline edits widget when tab will accept it.
 inlineEdit.tabWillAcceptOriginalBorder                       // Original border color for the inline edits widget over the original text when tab will accept it.
 input.background                                             // Input box background.
@@ -544,12 +545,12 @@ menubar.selectionBackground                                  // Background color
 menubar.selectionBorder                                      // Border color of the selected menu item in the menubar.
 menubar.selectionForeground                                  // Foreground color of the selected menu item in the menubar.
 merge.border                                                 // Border color on headers and the splitter in inline merge-conflicts.
-merge.commonContentBackground                                // Common ancestor content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
-merge.commonHeaderBackground                                 // Common ancestor header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
-merge.currentContentBackground                               // Current content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
-merge.currentHeaderBackground                                // Current header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
-merge.incomingContentBackground                              // Incoming content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
-merge.incomingHeaderBackground                               // Incoming header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
+merge.commonContentBackground                                // [translucent] Common ancestor content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
+merge.commonHeaderBackground                                 // [translucent] Common ancestor header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
+merge.currentContentBackground                               // [translucent] Current content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
+merge.currentHeaderBackground                                // [translucent] Current header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
+merge.incomingContentBackground                              // [translucent] Incoming content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
+merge.incomingHeaderBackground                               // [translucent] Incoming header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations.
 mergeEditor.change.background                                // The background color for changes.
 mergeEditor.change.word.background                           // The background color for word changes.
 mergeEditor.changeBase.background                            // The background color for changes in base.
@@ -566,11 +567,11 @@ mergeEditor.conflictingLines.background                      // The background o
 minimap.background                                           // Minimap background color.
 minimap.chatEditHighlight                                    // Color of pending edit regions in the minimap
 minimap.errorHighlight                                       // Minimap marker color for errors.
-minimap.findMatchHighlight                                   // Minimap marker color for find matches. In light and dark themes, the default uses the overview ruler search match color at 80% opacity.
+minimap.findMatchHighlight                                   // [translucent] Minimap marker color for find matches. In light and dark themes, the default uses the overview ruler search match color at 80% opacity.
 minimap.foregroundOpacity                                    // Opacity of foreground elements rendered in the minimap. For example, "#000000c0" will render the elements with 75% opacity.
 minimap.infoHighlight                                        // Minimap marker color for infos.
-minimap.selectionHighlight                                   // Minimap marker color for the editor selection.
-minimap.selectionOccurrenceHighlight                         // Minimap marker color for repeating editor selections.
+minimap.selectionHighlight                                   // [translucent] Minimap marker color for the editor selection.
+minimap.selectionOccurrenceHighlight                         // [translucent] Minimap marker color for repeating editor selections.
 minimap.warningHighlight                                     // Minimap marker color for warnings.
 minimapGutter.addedBackground                                // Minimap gutter background color for lines that are added.
 minimapGutter.deletedBackground                              // Minimap gutter background color for lines that are deleted.
@@ -883,10 +884,10 @@ terminal.ansiWhite                                           // 'White' ANSI col
 terminal.ansiYellow                                          // 'Yellow' ANSI color in the terminal.
 terminal.background                                          // The background color of the terminal, this allows coloring the terminal differently to the panel.
 terminal.border                                              // The color of the border that separates split panes within the terminal. This defaults to panel.border.
-terminal.dropBackground                                      // Background color when dragging on top of terminals. The color should have transparency so that the terminal contents can still shine through.
-terminal.findMatchBackground                                 // Color of the current search match in the terminal. The color must not be opaque so as not to hide underlying terminal content.
+terminal.dropBackground                                      // [translucent] Background color when dragging on top of terminals. The color should have transparency so that the terminal contents can still shine through.
+terminal.findMatchBackground                                 // [translucent] Color of the current search match in the terminal. The color must not be opaque so as not to hide underlying terminal content.
 terminal.findMatchBorder                                     // Border color of the current search match in the terminal.
-terminal.findMatchHighlightBackground                        // Color of the other search matches in the terminal. The color must not be opaque so as not to hide underlying terminal content.
+terminal.findMatchHighlightBackground                        // [translucent] Color of the other search matches in the terminal. The color must not be opaque so as not to hide underlying terminal content.
 terminal.findMatchHighlightBorder                            // Border color of the other search matches in the terminal.
 terminal.foreground                                          // The foreground color of the terminal.
 terminal.hoverHighlightBackground                            // Highlight below the word for which a hover is shown. The color must not be opaque so as not to hide underlying decorations.

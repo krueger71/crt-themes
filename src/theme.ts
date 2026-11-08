@@ -279,6 +279,15 @@ export function withAlpha(hex: string, alpha: number): string {
 }
 
 /**
+ * True when VS Code accepts this color on a key it requires to be translucent:
+ * #rgba or #rrggbbaa with an alpha below full. Mirrors the pattern registerColor()
+ * puts in the workbench color schema.
+ */
+export function isTranslucent(hex: string): boolean {
+    return /^#(?:[0-9a-f]{3}[0-9a-e]|[0-9a-f]{6}(?!ff)[0-9a-f]{2})$/i.test(hex);
+}
+
+/**
  * Find the alpha that makes `fg` over `bg` land on the ladder rung at mix
  * fraction `f` — i.e. the translucent equivalent of mix(bg, fg, f).
  *
