@@ -9,7 +9,7 @@
 # the shots are identical run to run: same window size, same file, same scroll
 # position, same selection.
 #
-# Three things here are less obvious than they look:
+# Four things here are less obvious than they look:
 #
 #   * VS Code re-reads workbench.colorTheme from settings.json while running,
 #     so the whole set comes out of ONE window. Nothing moves between frames,
@@ -20,6 +20,10 @@
 #   * The CLI cannot run commands, so a throwaway extension is generated into
 #     the temp extensions dir to open the terminal, print the ANSI ramp and set
 #     the selection. It is never part of the shipped extension.
+#   * Git is switched off, because this script dirties the repo it is shooting:
+#     every PNG it writes is a modified file in the next frame, so the source
+#     control badge ticked up by one per palette and the GIF showed a counter.
+#     The helper supplies a fixed count instead, which keeps a badge in the shot.
 #
 # Requires: Xvfb, ImageMagick (import, magick), code. ffmpeg for the GIF.
 set -euo pipefail
@@ -79,8 +83,7 @@ cat > "$TMP/user/User/settings.json" <<JSON
   "extensions.ignoreRecommendations": true,
   "window.commandCenter": false,
   "explorer.compactFolders": false,
-  "git.openRepositoryInParentFolders": "never",
-  "git.blame.statusBarItem.enabled": false,
+  "git.enabled": false,
   "files.exclude": {
     "**/.git": true, "**/.claude": true, "**/.vscode-test": true,
     "**/node_modules": true, "**/out": true, "**/build": true, "**/legacy": true
@@ -122,6 +125,8 @@ exports.activate = async function () {
     // The layout is restored from the profile before settings apply, so the
     // chat bar has to be closed rather than configured away.
     await vscode.commands.executeCommand('workbench.action.closeAuxiliaryBar').then(undefined, () => {});
+
+    vscode.scm.createSourceControl('shot', 'Shot').count = 3;
 
     const t = vscode.window.createTerminal({
         name: 'crt',
