@@ -1,7 +1,7 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
 import { applyCustomTheme, needsFirstWriteWarning } from '../extension';
-import { normalizeHex } from '../theme';
+import { deriveTokens, normalizeHex } from '../theme';
 
 const THEME_KEY = '[CRT Custom]';
 const SECTIONS = [
@@ -90,6 +90,26 @@ suite('CRT Custom customizations', () => {
 			() => applyCustomTheme({ fg: 'amber', bg: '#111111' }),
 			/Invalid color/);
 		assert.strictEqual(JSON.stringify(globalValueOf('workbench.colorCustomizations')), before);
+	});
+});
+
+suite('Inverted surfaces', () => {
+	test('a dark pair inverts onto fg and fgm', () => {
+		const t = deriveTokens({ fg: '#ffb000', bg: '#111111' });
+		assert.strictEqual(t.invertBg, t.fgPrimary);
+		assert.strictEqual(t.invertBgMuted, t.fgSecondary);
+	});
+
+	test('a light pair inverts one rung lower, onto fgm and fgl', () => {
+		const t = deriveTokens({ fg: '#0f0f0f', bg: '#f0f0f0' });
+		assert.strictEqual(t.invertBg, t.fgSecondary);
+		assert.strictEqual(t.invertBgMuted, t.fgMuted);
+	});
+
+	test('a light pair keeps the ink ladder and the text on inverted surfaces', () => {
+		const t = deriveTokens({ fg: '#0f0f0f', bg: '#f0f0f0' });
+		assert.strictEqual(t.fgPrimary, '#0f0f0f');
+		assert.strictEqual(t.invertFg, '#f0f0f0');
 	});
 });
 

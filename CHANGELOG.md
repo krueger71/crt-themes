@@ -12,6 +12,10 @@ Updated for VS Code 1.145, adding the 54 color keys introduced since 1.131.
   warning. The animated border around the chat input now uses the full
   foreground color instead of a nearly transparent one.
 - Deprecated color keys are no longer set.
+- CRT Paper's inverted surfaces are lighter: the status bar and buttons are a
+  mid-gray instead of nearly black, and badges step down with them. This applies
+  to any light color pair, including one picked for CRT Custom. The dark themes
+  do not change.
 
 ## [0.9.0] - 2026-08-01
 

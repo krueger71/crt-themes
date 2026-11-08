@@ -71,6 +71,7 @@ cat > "$TMP/user/User/settings.json" <<JSON
   "workbench.welcomePage.walkthroughs.openOnInstall": false,
   "editor.fontFamily": "'Cascadia Mono NF', 'DejaVu Sans Mono', monospace",
   "editor.fontSize": 14,
+  "editor.cursorBlinking": "solid",
   "terminal.integrated.fontSize": 13,
   "security.workspace.trust.enabled": false,
   "workbench.startupEditor": "none",

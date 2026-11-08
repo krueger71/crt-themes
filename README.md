@@ -83,7 +83,8 @@ thx!
 ### [Unreleased]
 
 Updated for VS Code 1.145: the modern UI, now on by default, is fully themed,
-including both editor tab styles and the new chat surfaces.
+including both editor tab styles and the new chat surfaces. CRT Paper's status
+bar, buttons and badges are also lighter.
 
 ### [0.9.0] - 2026-08-01
 
