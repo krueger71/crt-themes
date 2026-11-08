@@ -10,6 +10,19 @@ interface SchemaProperty {
     markdownDescription?: string;
     deprecationMessage?: string;
     markdownDeprecationMessage?: string;
+    oneOf?: SchemaProperty[];
+    $ref?: string;
+}
+
+// VS Code's registerColor() nests a deprecation inside the first oneOf branch
+// rather than at the top of the property, and the schema service then factors
+// repeated branches out into $defs. Looking only at the top level finds nothing
+// at all, so this has to walk the branches and follow the references.
+function isDeprecated(prop: SchemaProperty, defs: Record<string, SchemaProperty>): boolean {
+    const resolve = (p: SchemaProperty) => p.$ref ? defs[p.$ref.split('/').pop()!] ?? p : p;
+    const self = resolve(prop);
+    return [self, ...(self.oneOf ?? []).map(resolve)]
+        .some(p => p.deprecationMessage || p.markdownDeprecationMessage);
 }
 
 export async function run(): Promise<void> {
@@ -19,7 +32,8 @@ export async function run(): Promise<void> {
     const props: Record<string, SchemaProperty> = schema.properties ?? {};
 
     const all = Object.keys(props).sort();
-    const keys = all.filter(k => !props[k].deprecationMessage && !props[k].markdownDeprecationMessage);
+    const defs: Record<string, SchemaProperty> = schema.$defs ?? {};
+    const keys = all.filter(k => !isDeprecated(props[k], defs));
     const deprecated = all.length - keys.length;
 
     const lines = keys.map(key => {

@@ -80,6 +80,11 @@ thx!
 
 ## Release Notes
 
+### [Unreleased]
+
+Updated for VS Code 1.145: the modern UI, now on by default, is fully themed,
+including both editor tab styles and the new chat surfaces.
+
 ### [0.9.0] - 2026-08-01
 
 Complete rewrite of the theme generation — the first release in six years.

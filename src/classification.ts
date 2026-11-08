@@ -54,12 +54,18 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     // agentsBadge
     'agentsBadge.background': 'invertBg',
     'agentsBadge.foreground': 'invertFg',
+    // agentsBottomPanel
+    'agentsBottomPanel.border': 'borderSubtle',
+    // agentsCard
+    'agentsCard.border': 'borderSubtle',
     // agentsChatInput
     'agentsChatInput.background': 'bgBase',
     'agentsChatInput.border': 'borderSubtle',
     'agentsChatInput.focusBorder': 'borderFocus',
     'agentsChatInput.foreground': 'fgSecondary',
     'agentsChatInput.placeholderForeground': 'fgMuted',
+    // agentsDetail
+    'agentsDetail.background': 'bgBase',
     // agentsGradient
     'agentsGradient.tintColor': 'fgTertiary',
     // agentsNewSessionButton
@@ -80,6 +86,8 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     // agentsVoice
     'agentsVoice.speakingBackground': 'bgBase',
     'agentsVoice.speakingForeground': 'fgSecondary',
+    // agentsWindowGraphic
+    'agentsWindowGraphic.orange': 'fgSecondary', // hardcoded orange; the graphic applies its own fill-opacity on top
     // badge
     'badge.background': 'invertBg',
     'badge.foreground': 'invertFg',
@@ -123,20 +131,32 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'chat.avatarBackground': 'bgWidget',
     'chat.avatarForeground': 'fgSecondary',
     'chat.checkpointSeparator': 'fgTertiary',
+    'chat.dictationActiveMicGlow': 'borderFocus', // color-mix()ed down to 12-60% by the CSS, so it has to start solid
     'chat.editedFileForeground': 'fgSecondary',
-    'chat.inputWorkingBorderColor1': 'alphaMid', // must be translucent
-    'chat.inputWorkingBorderColor2': 'alphaMid', // must be translucent
-    'chat.inputWorkingBorderColor3': 'alphaMid', // must be translucent
+    'chat.findMatchBackground': 'alphaStrong', // same levels as editor.findMatch*
+    'chat.findMatchHighlightBackground': 'alphaMid',
+    'chat.fusionBadgeGradientEnd': 'fgMuted', // hardcoded purple; gradient border, so the two ends must differ
+    'chat.fusionBadgeGradientStart': 'fgPrimary', // hardcoded teal
+    'chat.inputWorkingBorderColor1': 'borderFocus', // the one colour of the in-flight comet; the CSS fades it with color-mix(), so chrome alpha would vanish
     'chat.linesAddedForeground': 'alphaText', // must be translucent (keeps monochrome vs. default green)
     'chat.linesRemovedForeground': 'alphaText', // must be translucent (keeps monochrome vs. default red)
+    'chat.mcpCompatibilityWarningForeground': 'fgSecondary',
     'chat.requestBackground': 'bgWidget',
     'chat.requestBorder': 'borderSubtle',
     'chat.requestBubbleBackground': 'alphaFaint', // must be translucent
     'chat.requestBubbleHoverBackground': 'alphaMid', // must be translucent
     'chat.requestCodeBorder': 'alphaMid', // must be translucent
+    'chat.sessionStateIndicator.inProgressBorder': 'fgMuted', // needs no attention yet: quietest of the three
+    'chat.sessionStateIndicator.needsInputBorder': 'fgPrimary', // loudest; VS Code also dashes it and adds a glow
+    'chat.sessionStateIndicator.unvisitedBorder': 'fgSecondary',
     'chat.slashCommandBackground': 'bgWidget',
     'chat.slashCommandForeground': 'fgSecondary',
+    'chat.statusBackground': 'alphaMid', // the only thing separating the card: its border is transparent
     'chat.thinkingShimmer': 'alphaStrong', // must be translucent (shimmer effect)
+    'chat.voiceGlowBaseColor': 'alphaText', // must be translucent, and is color-mix()ed down further
+    'chat.voiceListeningGlow': null, // derived from chat.voiceGlowBaseColor when unset
+    'chat.workingProgressInsidersIconForeground': 'fgSecondary',
+    'chat.workingProgressStableIconForeground': 'fgSecondary',
     // checkbox
     'checkbox.background': 'bgSunken',
     'checkbox.border': 'borderSubtle',
@@ -158,6 +178,13 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     // commentsView
     'commentsView.resolvedIcon': 'fgSecondary',
     'commentsView.unresolvedIcon': 'fgSecondary',
+    // confetti
+    'confetti.color1': 'fgPrimary', // defaults to charts.red; the six follow the charts.* roles
+    'confetti.color2': 'fgSecondary',
+    'confetti.color3': 'fgSecondary',
+    'confetti.color4': 'fgTertiary',
+    'confetti.color5': 'fgSecondary',
+    'confetti.color6': 'fgTertiary',
     // contrastActiveBorder
     'contrastActiveBorder': null,
     // contrastBorder
@@ -237,6 +264,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'dropdown.listBackground': 'bgWidget',
     // editor
     'editor.background': 'bgBase',
+    'editor.border': 'borderSubtle',
     'editor.compositionBorder': 'borderSubtle',
     'editor.findMatchBackground': 'alphaStrong',
     'editor.findMatchBorder': 'borderFocus',
@@ -283,8 +311,6 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'editorActionList.focusBackground': 'selectionBg',
     'editorActionList.focusForeground': 'fgPrimary',
     'editorActionList.foreground': 'fgSecondary',
-    // editorActiveLineNumber
-    'editorActiveLineNumber.foreground': 'fgMuted', // legacy alias of editorLineNumber.activeForeground; keep them equal // deprecated -> editorLineNumber.activeForeground
     // editorBracketHighlight
     'editorBracketHighlight.foreground1': 'fgMuted',
     'editorBracketHighlight.foreground2': 'fgMuted',
@@ -339,6 +365,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'editorGroup.focusedEmptyBorder': 'borderSubtle',
     // editorGroupHeader
     'editorGroupHeader.border': null,
+    'editorGroupHeader.connectedTabsBackground': 'bgSunken',
     'editorGroupHeader.noTabsBackground': 'bgBase',
     'editorGroupHeader.tabsBackground': 'bgSunken',
     'editorGroupHeader.tabsBorder': 'borderSubtle',
@@ -367,14 +394,12 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'editorHoverWidget.highlightForeground': 'fgPrimary',
     'editorHoverWidget.statusBarBackground': 'bgBase',
     // editorIndentGuide
-    'editorIndentGuide.activeBackground': null, // deprecated -> editorIndentGuide.activeBackground1
     'editorIndentGuide.activeBackground1': 'fgMuted',
     'editorIndentGuide.activeBackground2': 'fgMuted',
     'editorIndentGuide.activeBackground3': 'fgMuted',
     'editorIndentGuide.activeBackground4': 'fgMuted',
     'editorIndentGuide.activeBackground5': 'fgMuted',
     'editorIndentGuide.activeBackground6': 'fgMuted',
-    'editorIndentGuide.background': null, // deprecated -> editorIndentGuide.background1
     'editorIndentGuide.background1': 'alphaStrong',
     'editorIndentGuide.background2': 'alphaStrong',
     'editorIndentGuide.background3': 'alphaStrong',
@@ -487,6 +512,8 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'editorWidget.border': 'borderSubtle',
     'editorWidget.foreground': 'fgSecondary',
     'editorWidget.resizeBorder': 'borderFocus',
+    // editorWordWrapIndicator
+    'editorWordWrapIndicator.foreground': 'fgMuted',
     // errorForeground
     'errorForeground': 'fgPrimary',
     // extensionBadge
@@ -684,6 +711,38 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'minimapSlider.activeBackground': 'alphaMid',
     'minimapSlider.background': 'alphaFaint',
     'minimapSlider.hoverBackground': 'alphaMid',
+    // modernActivityBar
+    'modernActivityBar.background': 'bgSunken',
+    'modernActivityBar.border': 'borderSubtle',
+    'modernActivityBar.inactiveBackground': 'bgSunken',
+    // modernActivityBarItem
+    'modernActivityBarItem.activeBackground': 'selectionBg',
+    'modernActivityBarItem.activeForeground': 'fgPrimary',
+    'modernActivityBarItem.hoverBackground': 'alphaMid',
+    'modernActivityBarItem.hoverForeground': 'fgPrimary',
+    // modernEditorTab
+    'modernEditorTab.activeActionBackground': null, // derived: the active tab background made opaque over editor.background
+    'modernEditorTab.activeBackground': 'selectionBg',
+    'modernEditorTab.activeForeground': 'fgPrimary',
+    'modernEditorTab.activeHoverActionBackground': null, // derived, as above
+    'modernEditorTab.activeHoverBackground': 'selectionBg', // VS Code's default is the plain hover level, which here would dim the active tab on hover
+    'modernEditorTab.hoverActionBackground': null, // derived, as above
+    'modernEditorTab.hoverBackground': 'alphaMid',
+    'modernEditorTab.hoverForeground': 'fgPrimary',
+    'modernEditorTab.inactiveBackground': 'transparent',
+    'modernEditorTab.selectedActionBackground': null, // derived, as above
+    // modernPanel
+    'modernPanel.border': 'borderSubtle',
+    // modernSash
+    'modernSash.gripForeground': 'fgMuted', // 2px dots: chrome alpha would be invisible
+    // modernTab
+    'modernTab.activeBackground': 'selectionBg',
+    'modernTab.activeForeground': 'fgPrimary',
+    'modernTab.hoverBackground': 'alphaMid',
+    'modernTab.hoverForeground': 'fgPrimary',
+    // modernUI
+    'modernUI.inactiveShellBackground': 'bgSunken',
+    'modernUI.shellBackground': 'bgSunken',
     // multiDiffEditor
     'multiDiffEditor.background': 'alphaMid',
     'multiDiffEditor.border': 'borderSubtle',
@@ -812,7 +871,6 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     // quickInput
     'quickInput.background': 'bgWidget',
     'quickInput.foreground': 'fgSecondary',
-    'quickInput.list.focusBackground': null, // deprecated -> quickInputList.focusBackground
     // quickInputList
     'quickInputList.focusBackground': 'selectionBg',
     'quickInputList.focusForeground': 'fgPrimary',
@@ -920,6 +978,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'statusBar.debuggingForeground': 'fgPrimary',
     'statusBar.focusBorder': 'invertFg',
     'statusBar.foreground': 'invertFg',
+    'statusBar.inactiveBackground': 'invertBgMuted', // the foreground stays invertFg, so this must stay on the inverted surface
     'statusBar.noFolderBackground': 'invertBgMuted',
     'statusBar.noFolderBorder': 'borderSubtle',
     'statusBar.noFolderForeground': 'invertFg',
@@ -1000,6 +1059,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'tab.activeForeground': 'fgPrimary',
     'tab.activeModifiedBorder': 'borderSubtle',
     'tab.border': 'borderSubtle',
+    'tab.divider': 'borderSubtle',
     'tab.dragAndDropBorder': 'borderSubtle',
     'tab.hoverBackground': 'bgRaised',
     'tab.hoverBorder': 'borderSubtle',

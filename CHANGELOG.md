@@ -1,5 +1,18 @@
 # Change Log
 
+## [Unreleased]
+
+Updated for VS Code 1.145, adding the 54 color keys introduced since 1.131.
+
+- The modern UI, which VS Code now turns on by default, is fully themed: the
+  floating panels and the shell around them, the activity bar, and both editor
+  tab styles (connected and pill).
+- Hardcoded colors no longer show through in the new chat surfaces, among them
+  the model picker badge, the working progress icon and the MCP compatibility
+  warning. The animated border around the chat input now uses the full
+  foreground color instead of a nearly transparent one.
+- Deprecated color keys are no longer set.
+
 ## [0.9.0] - 2026-08-01
 
 Complete rewrite of the theme generation — the first release in six years. The

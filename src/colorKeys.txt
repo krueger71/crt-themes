@@ -1,5 +1,5 @@
-// VS Code workbench color tokens — 944 keys (0 deprecated keys skipped)
-// VS Code 1.131.0, generated 2026-07-30T16:57:25.958Z by `npm run extract-color-keys`
+// VS Code workbench color tokens — 992 keys (11 deprecated keys skipped)
+// VS Code 1.145.2, generated 2026-11-08T11:35:11.661Z by `npm run extract-color-keys`
 
 actionBar.toggledBackground                                  // Background color for toggled action items in action bar.
 activeSessionView.background                                 // Background color of an active session view in the agent sessions window.
@@ -34,11 +34,14 @@ agentStatusIndicator.background                              // Background color
 agents.background                                            // Background color of the agent sessions window shell and gradient base.
 agentsBadge.background                                       // Background color of badges in the agent sessions window.
 agentsBadge.foreground                                       // Foreground color of badges in the agent sessions window.
+agentsBottomPanel.border                                     // Border color of the bottom panel in the agent sessions window.
+agentsCard.border                                            // Border color of the floating content card (sessions grid and custom view grid) in the agent sessions window.
 agentsChatInput.background                                   // Background color of the chat input field in the agent sessions window.
 agentsChatInput.border                                       // Border color of the chat input field in the agent sessions window.
 agentsChatInput.focusBorder                                  // Border color of the chat input field when focused in the agent sessions window.
 agentsChatInput.foreground                                   // Foreground color of the chat input field in the agent sessions window.
 agentsChatInput.placeholderForeground                        // Placeholder text color in the chat input field in the agent sessions window.
+agentsDetail.background                                      // Background color of the docked details pane in the agent sessions window.
 agentsGradient.tintColor                                     // Tint color used in the background gradient of the agent sessions window shell.
 agentsNewSessionButton.background                            // Background color of the New Session button in the agent sessions sidebar.
 agentsNewSessionButton.border                                // Border color of the New Session button in the agent sessions sidebar.
@@ -53,6 +56,7 @@ agentsUpdateButton.downloadedBackground                      // Background color
 agentsUpdateButton.downloadingBackground                     // Background color of the update button to show download progress in the agent sessions window.
 agentsVoice.speakingBackground                               // Background color for the speaking voice state row highlight
 agentsVoice.speakingForeground                               // Color for the speaking/active voice state indicator
+agentsWindowGraphic.orange                                   // Orange used for a project and for code in the graphic that explains the Agents window on the Welcome page.
 badge.background                                             // Badge background color. Badges are small information labels, e.g. for search results count.
 badge.foreground                                             // Badge foreground color. Badges are small information labels, e.g. for search results count.
 banner.background                                            // Banner background color. The banner is shown under the title bar of the window.
@@ -87,20 +91,32 @@ charts.yellow                                                // The yellow color
 chat.avatarBackground                                        // The background color of a chat avatar.
 chat.avatarForeground                                        // The foreground color of a chat avatar.
 chat.checkpointSeparator                                     // Chat checkpoint separator color.
+chat.dictationActiveMicGlow                                  // Accent color of the glow shown on the microphone while dictation is listening.
 chat.editedFileForeground                                    // The foreground color of a chat edited file in the edited file list.
-chat.inputWorkingBorderColor1                                // First color stop of the animated chat input border shown while a request is in flight.
-chat.inputWorkingBorderColor2                                // Secondary accent color used by other animated chat input affordances. Not used by the in-flight chat input border.
-chat.inputWorkingBorderColor3                                // Tertiary accent color used by other animated chat input affordances. Not used by the in-flight chat input border.
+chat.findMatchBackground                                     // Background color of the current search match in a chat transcript.
+chat.findMatchHighlightBackground                            // Background color of the other search matches in a chat transcript. The color must not be opaque so as not to hide underlying content.
+chat.fusionBadgeGradientEnd                                  // End color of the gradient border of the Copilot Fusion badge (discount or Recommended) in the model picker.
+chat.fusionBadgeGradientStart                                // Start color of the gradient border of the Copilot Fusion badge (discount or Recommended) in the model picker.
+chat.inputWorkingBorderColor1                                // Accent color of the animated chat input border shown while a request is in flight.
 chat.linesAddedForeground                                    // Foreground color of lines added in chat code block pill.
 chat.linesRemovedForeground                                  // Foreground color of lines removed in chat code block pill.
+chat.mcpCompatibilityWarningForeground                       // Foreground color for MCP server compatibility warnings.
 chat.requestBackground                                       // The background color of a chat request.
 chat.requestBorder                                           // The border color of a chat request.
 chat.requestBubbleBackground                                 // Background color of the chat request bubble.
 chat.requestBubbleHoverBackground                            // Background color of the chat request bubble on hover.
 chat.requestCodeBorder                                       // Border color of code blocks within the chat request bubble.
+chat.sessionStateIndicator.inProgressBorder                  // Border color of a Chat Editor with a request in progress.
+chat.sessionStateIndicator.needsInputBorder                  // Border color of a Chat Editor that needs attention.
+chat.sessionStateIndicator.unvisitedBorder                   // Border color of a Chat Editor with an unvisited completion.
 chat.slashCommandBackground                                  // The background color of a chat slash command.
 chat.slashCommandForeground                                  // The foreground color of a chat slash command.
+chat.statusBackground                                        // The background color of status elements in chat.
 chat.thinkingShimmer                                         // Shimmer highlight for thinking/working labels.
+chat.voiceGlowBaseColor                                      // Base accent for the connected Voice Mode ambient glow.
+chat.voiceListeningGlow                                      // Accent color of the Voice Mode glow while connected, including listening and speaking. Derived from chat.voiceGlowBaseColor when unset.
+chat.workingProgressInsidersIconForeground                   // Foreground color of the Insiders VS Code icon in the chat working progress indicator.
+chat.workingProgressStableIconForeground                     // Foreground color of the Stable VS Code icon in the chat working progress indicator.
 checkbox.background                                          // Background color of checkbox widget.
 checkbox.border                                              // Border color of checkbox widget.
 checkbox.disabled.background                                 // Background of a disabled checkbox.
@@ -119,6 +135,12 @@ commandCenter.inactiveBorder                                 // Border color of 
 commandCenter.inactiveForeground                             // Foreground color of the command center when the window is inactive
 commentsView.resolvedIcon                                    // Icon color for resolved comments.
 commentsView.unresolvedIcon                                  // Icon color for unresolved comments.
+confetti.color1                                              // The first color used in confetti animations.
+confetti.color2                                              // The second color used in confetti animations.
+confetti.color3                                              // The third color used in confetti animations.
+confetti.color4                                              // The fourth color used in confetti animations.
+confetti.color5                                              // The fifth color used in confetti animations.
+confetti.color6                                              // The sixth color used in confetti animations.
 contrastActiveBorder                                         // An extra border around active elements to separate them from others for greater contrast.
 contrastBorder                                               // An extra border around elements to separate them from others for greater contrast.
 debugConsole.errorForeground                                 // Foreground color for error messages in debug REPL console.
@@ -182,6 +204,7 @@ dropdown.border                                              // Dropdown border.
 dropdown.foreground                                          // Dropdown foreground.
 dropdown.listBackground                                      // Dropdown list background.
 editor.background                                            // Editor background color.
+editor.border                                                // Border color of the editor surface in the modern layout.
 editor.compositionBorder                                     // The border color for an IME composition.
 editor.findMatchBackground                                   // Color of the current search match.
 editor.findMatchBorder                                       // Border color of the current search match.
@@ -227,7 +250,6 @@ editorActionList.background                                  // Action List back
 editorActionList.focusBackground                             // Action List background color for the focused item.
 editorActionList.focusForeground                             // Action List foreground color for the focused item.
 editorActionList.foreground                                  // Action List foreground color.
-editorActiveLineNumber.foreground                            // Color of editor active line number
 editorBracketHighlight.foreground1                           // Foreground color of brackets (1). Requires enabling bracket pair colorization.
 editorBracketHighlight.foreground2                           // Foreground color of brackets (2). Requires enabling bracket pair colorization.
 editorBracketHighlight.foreground3                           // Foreground color of brackets (3). Requires enabling bracket pair colorization.
@@ -272,6 +294,7 @@ editorGroup.dropIntoPromptForeground                         // Foreground color
 editorGroup.emptyBackground                                  // Background color of an empty editor group. Editor groups are the containers of editors.
 editorGroup.focusedEmptyBorder                               // Border color of an empty editor group that is focused. Editor groups are the containers of editors.
 editorGroupHeader.border                                     // Border color of the editor group title header. Editor groups are the containers of editors.
+editorGroupHeader.connectedTabsBackground                    // Background color of connected tabs in editor group title headers. Editor groups are the containers of editors.
 editorGroupHeader.noTabsBackground                           // Background color of the editor group title header when (`"workbench.editor.showTabs": "single"`). Editor groups are the containers of editors.
 editorGroupHeader.tabsBackground                             // Background color of the editor group title header when tabs are enabled. Editor groups are the containers of editors.
 editorGroupHeader.tabsBorder                                 // Border color of the editor group title header when tabs are enabled. Editor groups are the containers of editors.
@@ -296,14 +319,12 @@ editorHoverWidget.border                                     // Border color of 
 editorHoverWidget.foreground                                 // Foreground color of the editor hover.
 editorHoverWidget.highlightForeground                        // Foreground color of the active item in the parameter hint.
 editorHoverWidget.statusBarBackground                        // Background color of the editor hover status bar.
-editorIndentGuide.activeBackground                           // Color of the active editor indentation guides.
 editorIndentGuide.activeBackground1                          // Color of the active editor indentation guides (1).
 editorIndentGuide.activeBackground2                          // Color of the active editor indentation guides (2).
 editorIndentGuide.activeBackground3                          // Color of the active editor indentation guides (3).
 editorIndentGuide.activeBackground4                          // Color of the active editor indentation guides (4).
 editorIndentGuide.activeBackground5                          // Color of the active editor indentation guides (5).
 editorIndentGuide.activeBackground6                          // Color of the active editor indentation guides (6).
-editorIndentGuide.background                                 // Color of the editor indentation guides.
 editorIndentGuide.background1                                // Color of the editor indentation guides (1).
 editorIndentGuide.background2                                // Color of the editor indentation guides (2).
 editorIndentGuide.background3                                // Color of the editor indentation guides (3).
@@ -390,6 +411,7 @@ editorWidget.background                                      // Background color
 editorWidget.border                                          // Border color of editor widgets. The color is only used if the widget chooses to have a border and if the color is not overridden by a widget.
 editorWidget.foreground                                      // Foreground color of editor widgets, such as find/replace.
 editorWidget.resizeBorder                                    // Border color of the resize bar of editor widgets. The color is only used if the widget chooses to have a resize border and if the color is not overridden by a widget.
+editorWordWrapIndicator.foreground                           // Color of the indicator shown at the end of a soft wrapped line in the editor.
 errorForeground                                              // Overall foreground color for error messages. This color is only used if not overridden by a component.
 extensionBadge.remoteBackground                              // Background color for the remote badge in the extensions view.
 extensionBadge.remoteForeground                              // Foreground color for the remote badge in the extensions view.
@@ -544,7 +566,7 @@ mergeEditor.conflictingLines.background                      // The background o
 minimap.background                                           // Minimap background color.
 minimap.chatEditHighlight                                    // Color of pending edit regions in the minimap
 minimap.errorHighlight                                       // Minimap marker color for errors.
-minimap.findMatchHighlight                                   // Minimap marker color for find matches.
+minimap.findMatchHighlight                                   // Minimap marker color for find matches. In light and dark themes, the default uses the overview ruler search match color at 80% opacity.
 minimap.foregroundOpacity                                    // Opacity of foreground elements rendered in the minimap. For example, "#000000c0" will render the elements with 75% opacity.
 minimap.infoHighlight                                        // Minimap marker color for infos.
 minimap.selectionHighlight                                   // Minimap marker color for the editor selection.
@@ -556,6 +578,31 @@ minimapGutter.modifiedBackground                             // Minimap gutter b
 minimapSlider.activeBackground                               // Minimap slider background color when clicked on.
 minimapSlider.background                                     // Minimap slider background color.
 minimapSlider.hoverBackground                                // Minimap slider background color when hovering.
+modernActivityBar.background                                 // Background color of the Activity bar in the default side position when the modern UI is enabled.
+modernActivityBar.border                                     // Border color of the Activity bar in the default side position when the modern UI is enabled.
+modernActivityBar.inactiveBackground                         // Background color of the Activity bar in an inactive window when it is in the default side position and the modern UI is enabled.
+modernActivityBarItem.activeBackground                       // Background color of active Activity bar items in the default side position when the modern UI is enabled.
+modernActivityBarItem.activeForeground                       // Foreground color of active Activity bar items in the default side position when the modern UI is enabled.
+modernActivityBarItem.hoverBackground                        // Background color of Activity bar items in the default side position when hovering and the modern UI is enabled.
+modernActivityBarItem.hoverForeground                        // Foreground color of Activity bar items in the default side position when hovering and the modern UI is enabled.
+modernEditorTab.activeActionBackground                       // Opaque background color of tab actions on active editor tabs when the modern tab style is enabled.
+modernEditorTab.activeBackground                             // Background color of active editor tabs when the modern tab style is enabled.
+modernEditorTab.activeForeground                             // Foreground color of active editor tabs when the modern tab style is enabled.
+modernEditorTab.activeHoverActionBackground                  // Opaque background color of tab actions on active editor tabs when hovering and the modern tab style is enabled.
+modernEditorTab.activeHoverBackground                        // Background color of active editor tabs when hovering and the modern tab style is enabled.
+modernEditorTab.hoverActionBackground                        // Opaque background color of tab actions on editor tabs when hovering and the modern tab style is enabled.
+modernEditorTab.hoverBackground                              // Background color of editor tabs when hovering and the modern tab style is enabled.
+modernEditorTab.hoverForeground                              // Foreground color of editor tabs when hovering and the modern tab style is enabled.
+modernEditorTab.inactiveBackground                           // Background color of inactive editor tabs when the modern tab style is enabled.
+modernEditorTab.selectedActionBackground                     // Opaque background color of tab actions on selected editor tabs when the modern tab style is enabled.
+modernPanel.border                                           // Border color of the panel surface when the modern UI is enabled.
+modernSash.gripForeground                                    // Color of the grip handles marking the resizable boundaries between workbench parts when the modern UI is enabled.
+modernTab.activeBackground                                   // Background color of active tabs when the modern tab style is enabled.
+modernTab.activeForeground                                   // Foreground color of active tabs when the modern tab style is enabled.
+modernTab.hoverBackground                                    // Background color of tabs when hovering and the modern tab style is enabled.
+modernTab.hoverForeground                                    // Foreground color of tabs when hovering and the modern tab style is enabled.
+modernUI.inactiveShellBackground                             // Background color of the shell visible around floating workbench surfaces when the window is inactive and the modern UI is enabled.
+modernUI.shellBackground                                     // Background color of the shell visible around floating workbench surfaces when the modern UI is enabled.
 multiDiffEditor.background                                   // The background color of the multi file diff editor
 multiDiffEditor.border                                       // The border color of the multi file diff editor
 multiDiffEditor.headerBackground                             // The background color of the diff editor's header
@@ -642,7 +689,6 @@ profiles.sashBorder                                          // The color of the
 progressBar.background                                       // Background color of the progress bar that can show for long running operations.
 quickInput.background                                        // Quick picker background color. The quick picker widget is the container for pickers like the command palette.
 quickInput.foreground                                        // Quick picker foreground color. The quick picker widget is the container for pickers like the command palette.
-quickInput.list.focusBackground                              // 
 quickInputList.focusBackground                               // Quick picker background color for the focused item.
 quickInputList.focusForeground                               // Quick picker foreground color for the focused item.
 quickInputList.focusHighlightForeground                      // Quick picker foreground color of the match highlights on the focused item.
@@ -724,6 +770,7 @@ statusBar.debuggingBorder                                    // Status bar borde
 statusBar.debuggingForeground                                // Status bar foreground color when a program is being debugged. The status bar is shown in the bottom of the window
 statusBar.focusBorder                                        // Status bar border color when focused on keyboard navigation. The status bar is shown in the bottom of the window.
 statusBar.foreground                                         // Status bar foreground color when a workspace or folder is opened. The status bar is shown in the bottom of the window.
+statusBar.inactiveBackground                                 // Status bar background color when a workspace or folder is opened and the window is inactive. Debugging and other background overrides take precedence. If not set, the current status bar background is used.
 statusBar.noFolderBackground                                 // Status bar background color when no folder is opened. The status bar is shown in the bottom of the window.
 statusBar.noFolderBorder                                     // Status bar border color separating to the sidebar and editor when no folder is opened. The status bar is shown in the bottom of the window.
 statusBar.noFolderForeground                                 // Status bar foreground color when no folder is opened. The status bar is shown in the bottom of the window.
@@ -794,7 +841,8 @@ tab.activeBorder                                             // Border on the bo
 tab.activeBorderTop                                          // Border to the top of an active tab. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
 tab.activeForeground                                         // Active tab foreground color in an active group. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
 tab.activeModifiedBorder                                     // Border on the top of modified active tabs in an active group. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
-tab.border                                                   // Border to separate tabs from each other. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
+tab.border                                                   // Border around tabs. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
+tab.divider                                                  // Color of dividers between editor tabs.
 tab.dragAndDropBorder                                        // Border between tabs to indicate that a tab can be inserted between two tabs. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
 tab.hoverBackground                                          // Tab background color when hovering. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
 tab.hoverBorder                                              // Border to highlight tabs when hovering. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
