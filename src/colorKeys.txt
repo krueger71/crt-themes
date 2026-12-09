@@ -1,5 +1,5 @@
-// VS Code workbench color tokens — 992 keys (11 deprecated keys skipped)
-// VS Code 1.145.2, generated 2026-11-08T14:15:05.099Z by `npm run extract-color-keys`
+// VS Code workbench color tokens — 1007 keys (11 deprecated keys skipped)
+// VS Code 1.150.0, generated 2026-12-09T17:11:32.055Z by `npm run extract-color-keys`
 // [translucent] marks a key VS Code requires to have an alpha below full. The build warns about a solid value on one.
 
 actionBar.toggledBackground                                  // Background color for toggled action items in action bar.
@@ -28,14 +28,22 @@ activityWarningBadge.foreground                              // Foreground color
 agentFeedbackEditorWidget.background                         // Background color of the agent feedback widget shown in the editor.
 agentFeedbackEditorWidget.border                             // Border color of the agent feedback widget shown in the editor.
 agentFeedbackInputWidget.border                              // Border color of the agent feedback input widget shown in the editor.
+agentSessionNeedsInput.foreground                            // Foreground color of agent session indicators that need input, including row markers in high contrast themes.
 agentSessionReadIndicator.foreground                         // Foreground color for the read indicator in an agent session.
 agentSessionSelectedBadge.border                             // Border color for the badges in selected agent session items.
 agentSessionSelectedUnfocusedBadge.border                    // Border color for the badges in selected agent session items when the view is unfocused.
 agentStatusIndicator.background                              // Background color of the agent status indicator in the titlebar.
 agents.background                                            // Background color of the agent sessions window shell and gradient base.
+agentsActivityBar.background                                 // Background color of the docked Session Activity Bar in the Agents window.
+agentsActivityBar.border                                     // Border color of the docked Session Activity Bar in the Agents window.
 agentsBadge.background                                       // Background color of badges in the agent sessions window.
 agentsBadge.foreground                                       // Foreground color of badges in the agent sessions window.
 agentsBottomPanel.border                                     // Border color of the bottom panel in the agent sessions window.
+agentsCIBanner.border                                        // Border color of the banner shown above the chat input when a pull request has failing checks. Its background is a tint of this color.
+agentsCIBanner.buttonBackground                              // Background color of the primary action, such as Fix Checks, in the banner shown when a pull request has failing checks.
+agentsCIBanner.buttonForeground                              // Foreground color of the primary action, such as Fix Checks, in the banner shown when a pull request has failing checks.
+agentsCIBanner.buttonHoverBackground                         // Background color of the primary action, such as Fix Checks, when hovered in the banner shown when a pull request has failing checks.
+agentsCIBanner.iconForeground                                // Icon color of the banner shown above the chat input when a pull request has failing checks.
 agentsCard.border                                            // Border color of the floating content card (sessions grid and custom view grid) in the agent sessions window.
 agentsChatInput.background                                   // Background color of the chat input field in the agent sessions window.
 agentsChatInput.border                                       // Border color of the chat input field in the agent sessions window.
@@ -276,6 +284,7 @@ editorBracketPairGuide.background6                           // Background color
 editorCodeLens.foreground                                    // Foreground color of editor CodeLens
 editorCommentsWidget.rangeActiveBackground                   // Color of background for currently selected or hovered comment range.
 editorCommentsWidget.rangeBackground                         // Color of background for comment ranges.
+editorCommentsWidget.rangeBorder                             // Color of the outline around the code that a floating comment thread is about, and of the line connecting the thread to that code, when the thread is neither resolved nor unresolved.
 editorCommentsWidget.replyInputBackground                    // Background color for comment reply input box.
 editorCommentsWidget.resolvedBorder                          // Color of borders and arrow for resolved comments.
 editorCommentsWidget.unresolvedBorder                        // Color of borders and arrow for unresolved comments.
@@ -295,7 +304,7 @@ editorGroup.dropIntoPromptForeground                         // Foreground color
 editorGroup.emptyBackground                                  // Background color of an empty editor group. Editor groups are the containers of editors.
 editorGroup.focusedEmptyBorder                               // Border color of an empty editor group that is focused. Editor groups are the containers of editors.
 editorGroupHeader.border                                     // Border color of the editor group title header. Editor groups are the containers of editors.
-editorGroupHeader.connectedTabsBackground                    // Background color of connected tabs in editor group title headers. Editor groups are the containers of editors.
+editorGroupHeader.connectedTabsBackground                    // Background color of connected tab strips in editor group and pane headers when the modern UI is enabled.
 editorGroupHeader.noTabsBackground                           // Background color of the editor group title header when (`"workbench.editor.showTabs": "single"`). Editor groups are the containers of editors.
 editorGroupHeader.tabsBackground                             // Background color of the editor group title header when tabs are enabled. Editor groups are the containers of editors.
 editorGroupHeader.tabsBorder                                 // Border color of the editor group title header when tabs are enabled. Editor groups are the containers of editors.
@@ -319,6 +328,7 @@ editorHoverWidget.background                                 // Background color
 editorHoverWidget.border                                     // Border color of the editor hover.
 editorHoverWidget.foreground                                 // Foreground color of the editor hover.
 editorHoverWidget.highlightForeground                        // Foreground color of the active item in the parameter hint.
+editorHoverWidget.linkForeground                             // Foreground color of links in hovers. When not set, the text link colors are used.
 editorHoverWidget.statusBarBackground                        // Background color of the editor hover status bar.
 editorIndentGuide.activeBackground1                          // Color of the active editor indentation guides (1).
 editorIndentGuide.activeBackground2                          // Color of the active editor indentation guides (2).
@@ -598,6 +608,9 @@ modernEditorTab.inactiveBackground                           // Background color
 modernEditorTab.selectedActionBackground                     // Opaque background color of tab actions on selected editor tabs when the modern tab style is enabled.
 modernPanel.border                                           // Border color of the panel surface when the modern UI is enabled.
 modernSash.gripForeground                                    // Color of the grip handles marking the resizable boundaries between workbench parts when the modern UI is enabled.
+modernSideBar.background                                     // Background color of the primary and secondary side bar surfaces when the modern UI is enabled.
+modernSideBar.border                                         // Border color of the primary and secondary side bar surfaces when the modern UI is enabled.
+modernSideBar.foreground                                     // Foreground color of the primary and secondary side bar surfaces when the modern UI is enabled.
 modernTab.activeBackground                                   // Background color of active tabs when the modern tab style is enabled.
 modernTab.activeForeground                                   // Foreground color of active tabs when the modern tab style is enabled.
 modernTab.hoverBackground                                    // Background color of tabs when hovering and the modern tab style is enabled.
@@ -659,6 +672,7 @@ panelStickyScroll.shadow                                     // Shadow color of 
 panelTitle.activeBorder                                      // Border color for the active panel title. Panels are shown below the editor area and contain views like output and integrated terminal.
 panelTitle.activeForeground                                  // Title color for the active panel. Panels are shown below the editor area and contain views like output and integrated terminal.
 panelTitle.border                                            // Panel title border color on the bottom, separating the title from the views. Panels are shown below the editor area and contain views like output and integrated terminal.
+panelTitle.connectedTabsBorder                               // Border color of connected panel tabs when the modern UI is enabled.
 panelTitle.inactiveForeground                                // Title color for the inactive panel. Panels are shown below the editor area and contain views like output and integrated terminal.
 panelTitleBadge.background                                   // Panel title badge background color. Panels are shown below the editor area and contain views like output and integrated terminal.
 panelTitleBadge.foreground                                   // Panel title badge foreground color. Panels are shown below the editor area and contain views like output and integrated terminal.
@@ -760,6 +774,7 @@ sideBarStickyScroll.border                                   // Border color of 
 sideBarStickyScroll.shadow                                   // Shadow color of sticky scroll in the side bar.
 sideBarTitle.background                                      // Side bar title background color. The side bar is the container for views like explorer and search.
 sideBarTitle.border                                          // Side bar title border color on the bottom, separating the title from the views. The side bar is the container for views like explorer and search.
+sideBarTitle.connectedTabsBorder                             // Border color of connected tabs in the primary and secondary side bars when the modern UI is enabled.
 sideBarTitle.foreground                                      // Side bar title foreground color. The side bar is the container for views like explorer and search.
 sideBySideEditor.horizontalBorder                            // Color to separate two editors from each other when shown side by side in an editor group from top to bottom.
 sideBySideEditor.verticalBorder                              // Color to separate two editors from each other when shown side by side in an editor group from left to right.
@@ -843,7 +858,7 @@ tab.activeBorderTop                                          // Border to the to
 tab.activeForeground                                         // Active tab foreground color in an active group. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
 tab.activeModifiedBorder                                     // Border on the top of modified active tabs in an active group. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
 tab.border                                                   // Border around tabs. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
-tab.divider                                                  // Color of dividers between editor tabs.
+tab.divider                                                  // Color of dividers between tabs.
 tab.dragAndDropBorder                                        // Border between tabs to indicate that a tab can be inserted between two tabs. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
 tab.hoverBackground                                          // Tab background color when hovering. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.
 tab.hoverBorder                                              // Border to highlight tabs when hovering. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.

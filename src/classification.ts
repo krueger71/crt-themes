@@ -41,6 +41,8 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'agentFeedbackEditorWidget.border': 'borderSubtle',
     // agentFeedbackInputWidget
     'agentFeedbackInputWidget.border': 'borderSubtle',
+    // agentSessionNeedsInput
+    'agentSessionNeedsInput.foreground': 'fgPrimary', // as chat.sessionStateIndicator.needsInputBorder
     // agentSessionReadIndicator
     'agentSessionReadIndicator.foreground': 'fgSecondary',
     // agentSessionSelectedBadge
@@ -51,11 +53,20 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'agentStatusIndicator.background': 'bgBase',
     // agents
     'agents.background': 'bgBase',
+    // agentsActivityBar
+    'agentsActivityBar.background': 'bgSunken',
+    'agentsActivityBar.border': 'borderSubtle',
     // agentsBadge
     'agentsBadge.background': 'invertBg',
     'agentsBadge.foreground': 'invertFg',
     // agentsBottomPanel
     'agentsBottomPanel.border': 'borderSubtle',
+    // agentsCIBanner
+    'agentsCIBanner.border': 'borderFocus', // VS Code tints the banner background from this; a chrome alpha would leave no tint
+    'agentsCIBanner.buttonBackground': 'invertBgMuted',
+    'agentsCIBanner.buttonForeground': 'invertFg',
+    'agentsCIBanner.buttonHoverBackground': 'invertBg',
+    'agentsCIBanner.iconForeground': 'fgPrimary',
     // agentsCard
     'agentsCard.border': 'borderSubtle',
     // agentsChatInput
@@ -341,6 +352,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     // editorCommentsWidget
     'editorCommentsWidget.rangeActiveBackground': 'alphaMid',
     'editorCommentsWidget.rangeBackground': 'alphaMid',
+    'editorCommentsWidget.rangeBorder': 'borderSubtle',
     'editorCommentsWidget.replyInputBackground': 'bgWidget',
     'editorCommentsWidget.resolvedBorder': 'borderSubtle',
     'editorCommentsWidget.unresolvedBorder': 'borderSubtle',
@@ -392,6 +404,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'editorHoverWidget.border': 'borderSubtle',
     'editorHoverWidget.foreground': 'fgSecondary',
     'editorHoverWidget.highlightForeground': 'fgPrimary',
+    'editorHoverWidget.linkForeground': 'fgPrimary',
     'editorHoverWidget.statusBarBackground': 'bgBase',
     // editorIndentGuide
     'editorIndentGuide.activeBackground1': 'fgMuted',
@@ -735,6 +748,10 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'modernPanel.border': 'borderSubtle',
     // modernSash
     'modernSash.gripForeground': 'fgMuted', // 2px dots: chrome alpha would be invisible
+    // modernSideBar
+    'modernSideBar.background': 'bgBase',
+    'modernSideBar.border': 'borderSubtle',
+    'modernSideBar.foreground': 'fgSecondary',
     // modernTab
     'modernTab.activeBackground': 'selectionBg',
     'modernTab.activeForeground': 'fgPrimary',
@@ -821,6 +838,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'panelTitle.activeBorder': 'fgPrimary',
     'panelTitle.activeForeground': 'fgPrimary',
     'panelTitle.border': 'borderSubtle',
+    'panelTitle.connectedTabsBorder': 'borderSubtle',
     'panelTitle.inactiveForeground': 'fgMuted',
     // panelTitleBadge
     'panelTitleBadge.background': 'invertBg',
@@ -962,6 +980,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     // sideBarTitle
     'sideBarTitle.background': 'bgBase',
     'sideBarTitle.border': 'borderSubtle',
+    'sideBarTitle.connectedTabsBorder': 'borderSubtle',
     'sideBarTitle.foreground': 'fgPrimary',
     // sideBySideEditor
     'sideBySideEditor.horizontalBorder': 'borderSubtle',

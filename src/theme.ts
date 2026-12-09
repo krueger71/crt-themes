@@ -34,7 +34,7 @@ export interface SourceColors {
 // same value: they are the vocabulary classification.ts speaks, and they
 // record *intent* — fgSecondary and fgTertiary mean different things while
 // both sitting on fgm. That also means the ladder can be re-expanded later by
-// editing deriveTokens() alone, without touching the ~990-key table.
+// editing deriveTokens() alone, without touching the ~1000-key table.
 //
 // Chrome is *not* one of the four. Borders, selection blocks and editor
 // decorations are translucent and sit below fgl — partly because three text
