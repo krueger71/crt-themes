@@ -1,16 +1,23 @@
 # Change Log
 
-## [Unreleased]
+## [1.0.0] - 2026-12-09
 
-Updated for VS Code 1.145, adding the 54 color keys introduced since 1.131.
+The first stable release since 0.5.2. It includes everything from the 0.9.0
+pre-release below, so if you are coming from 0.5.2, the look of every theme
+changes: see 0.9.0 for the rewrite itself.
+
+Updated for VS Code 1.150, adding the 69 color keys introduced since 1.131.
 
 - The modern UI, which VS Code now turns on by default, is fully themed: the
-  floating panels and the shell around them, the activity bar, and both editor
-  tab styles (connected and pill).
-- Hardcoded colors no longer show through in the new chat surfaces, among them
-  the model picker badge, the working progress icon and the MCP compatibility
-  warning. The animated border around the chat input now uses the full
-  foreground color instead of a nearly transparent one.
+  floating panels and side bars and the shell around them, the activity bar,
+  and both editor tab styles (connected and pill), with their borders.
+- Hardcoded colors no longer show through in the new chat and agent surfaces,
+  among them the model picker badge, the working progress icon, the MCP
+  compatibility warning and the banner for failing pull request checks. The
+  animated border around the chat input now uses the full foreground color
+  instead of a nearly transparent one, and sessions that need your input are
+  marked in full foreground too.
+- Links in hovers use the same full-intensity color as other links.
 - Deprecated color keys are no longer set.
 - CRT Paper's inverted surfaces are lighter: the status bar and buttons are a
   mid-gray instead of nearly black, and badges step down with them. This applies
