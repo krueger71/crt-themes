@@ -6,8 +6,8 @@ const THEME_KEY = `[${THEME_NAME}]`;
 
 // Fallbacks mirror the contributed defaults in package.json; used only if
 // those defaults are somehow absent.
-const DEFAULT_FG = '#fecc02';
-const DEFAULT_BG = '#006aa7';
+const DEFAULT_FG = '#ffffff';
+const DEFAULT_BG = '#0055aa';
 const SECTIONS = [
 	'workbench.colorCustomizations',
 	'editor.tokenColorCustomizations',

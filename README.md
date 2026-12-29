@@ -80,11 +80,19 @@ thx!
 
 ## Release Notes
 
+### [1.0.0] - 2026-12-29
+
+The first stable release since 0.5.2, including everything from the 0.9.0
+pre-release. Updated for VS Code 1.151: the modern UI, now on by default, is
+fully themed, including both editor tab styles and the new chat and agent
+surfaces. CRT Paper's status bar, buttons and badges are also lighter, and CRT
+Custom starts out as white on blue.
+
 ### [0.9.0] - 2026-08-01
 
 Complete rewrite of the theme generation — the first release in six years.
 The look of every theme changes with this update. Published on the pre-release
-channel ahead of 1.0.0 — 0.5.2 remains stable in the meantime.
+channel ahead of 1.0.0.
 
 - All workbench color keys classified into design-system roles; every value
   derived from just a foreground/background pair.

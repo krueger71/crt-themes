@@ -95,7 +95,7 @@ function classify(key: string): Role {
             k.includes('snippet') || k.includes('tabstop')) { return 'alphaMid'; }
         if (k.includes('inactiveselection')) { return 'alphaMid'; }
         if (k.includes('selection') || k.includes('focus') || k.includes('selectedbackground') ||
-            k.includes('activebackground') || k.includes('pressed') ||
+            (k.includes('activebackground') && !k.includes('inactivebackground')) || k.includes('pressed') ||
             k.includes('toggled')) { return 'selectionBg'; }
         if (k.includes('hover')) { return 'bgRaised'; }
         if (k.includes('error') || k.includes('warning') || k.includes('info') ||

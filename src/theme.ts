@@ -34,7 +34,7 @@ export interface SourceColors {
 // same value: they are the vocabulary classification.ts speaks, and they
 // record *intent* — fgSecondary and fgTertiary mean different things while
 // both sitting on fgm. That also means the ladder can be re-expanded later by
-// editing deriveTokens() alone, without touching the ~940-key table.
+// editing deriveTokens() alone, without touching the ~1000-key table.
 //
 // Chrome is *not* one of the four. Borders, selection blocks and editor
 // decorations are translucent and sit below fgl — partly because three text
@@ -59,9 +59,10 @@ export interface ColorTokens {
     invertBg: string;
     invertFg: string;
     invertBgMuted: string; // inverted surface stepped one rung toward bg.
-                           // Buttons rest here and light up to invertBg on
+                           // Buttons rest here and step up to invertBg on
                            // hover; badges, which have to be seen rather than
-                           // clicked, stay on invertBg throughout.
+                           // clicked, stay on invertBg throughout. Both sit
+                           // one rung lower on a light pair — see deriveTokens.
 
     // Chrome — translucent, below the ink ladder. Borders, dividers and
     // selection blocks read as the same faint level, which is what makes
@@ -278,6 +279,15 @@ export function withAlpha(hex: string, alpha: number): string {
 }
 
 /**
+ * True when VS Code accepts this color on a key it requires to be translucent:
+ * #rgba or #rrggbbaa with an alpha below full. Mirrors the pattern registerColor()
+ * puts in the workbench color schema.
+ */
+export function isTranslucent(hex: string): boolean {
+    return /^#(?:[0-9a-f]{3}[0-9a-e]|[0-9a-f]{6}(?!ff)[0-9a-f]{2})$/i.test(hex);
+}
+
+/**
  * Find the alpha that makes `fg` over `bg` land on the ladder rung at mix
  * fraction `f` — i.e. the translucent equivalent of mix(bg, fg, f).
  *
@@ -398,6 +408,15 @@ export function deriveTokens(src: SourceColors): ColorTokens {
     // visible ink value would paint solid blocks across the terminal.
     const ansi = (rank: number, bright: 0 | 1) => ramp(2 * rank + bright + 1, 14);
 
+    // A dark block on a light page reads heavier than a bright one on a dark
+    // page, so on a light pair the inverted surfaces drop one rung: the status
+    // bar goes to fgl and badges to fgm. They stay on the ladder, so this adds no
+    // new solid color. Text on them is still bg, which puts the bar at 4.04:1 on
+    // Paper, above Blue, Red, Custom and 64. Decided from the colors rather than
+    // the theme's declared type, because CRT Custom is always contributed as dark
+    // whatever pair the user picks.
+    const lightPair = hexToOklab(fg)[0] < hexToOklab(bg)[0];
+
     return {
         bgSunken: bg,
         bgBase: bg,
@@ -412,9 +431,9 @@ export function deriveTokens(src: SourceColors): ColorTokens {
         fgTertiary: fgm,
         fgMuted: fgl,
 
-        invertBg: fg,
+        invertBg: lightPair ? fgm : fg,
         invertFg: bg,
-        invertBgMuted: fgm,
+        invertBgMuted: lightPair ? fgl : fgm,
 
         // Translucent, so text drawn over these keeps its full contrast
         // against bg instead of fighting a bright block.

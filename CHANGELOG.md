@@ -1,13 +1,37 @@
 # Change Log
 
+## [1.0.0] - 2026-12-29
+
+The first stable release since 0.5.2. It includes everything from the 0.9.0
+pre-release below, so if you are coming from 0.5.2, the look of every theme
+changes: see 0.9.0 for the rewrite itself.
+
+Updated for VS Code 1.151, adding the 70 color keys introduced since 1.131.
+
+- The modern UI, which VS Code now turns on by default, is fully themed: the
+  floating panels and side bars and the shell around them, the activity bar,
+  and both editor tab styles (connected and pill), with their borders.
+- Hardcoded colors no longer show through in the new chat and agent surfaces,
+  among them the model picker badge, the working progress icon, the MCP
+  compatibility warning and the banner for failing pull request checks. The
+  animated border around the chat input now uses the full foreground color
+  instead of a nearly transparent one, and sessions that need your input are
+  marked in full foreground too.
+- Links in hovers use the same full-intensity color as other links.
+- Deprecated color keys are no longer set.
+- CRT Paper's inverted surfaces are lighter: the status bar and buttons are a
+  mid-gray instead of nearly black, and badges step down with them. This applies
+  to any light color pair, including one picked for CRT Custom. The dark themes
+  do not change.
+- CRT Custom starts out as white on blue, after Amiga Workbench, instead of
+  yellow on blue. Colors you have already picked are kept.
+
 ## [0.9.0] - 2026-08-01
 
 Complete rewrite of the theme generation — the first release in six years. The
 look of every theme changes with this update.
 
-Published on the pre-release channel ahead of the 1.0.0 stable release. Version
-0.5.2 remains stable in the meantime; use *Switch to Pre-Release Version* on the
-extension page to try this one, and *Install Another Version* to go back.
+Published on the pre-release channel ahead of the 1.0.0 stable release.
 
 - Every VS Code workbench color key is now classified into a small set of
   design-system roles, and all concrete values are derived from just two

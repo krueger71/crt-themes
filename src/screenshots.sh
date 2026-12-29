@@ -9,7 +9,7 @@
 # the shots are identical run to run: same window size, same file, same scroll
 # position, same selection.
 #
-# Three things here are less obvious than they look:
+# Four things here are less obvious than they look:
 #
 #   * VS Code re-reads workbench.colorTheme from settings.json while running,
 #     so the whole set comes out of ONE window. Nothing moves between frames,
@@ -20,6 +20,10 @@
 #   * The CLI cannot run commands, so a throwaway extension is generated into
 #     the temp extensions dir to open the terminal, print the ANSI ramp and set
 #     the selection. It is never part of the shipped extension.
+#   * Git is switched off, because this script dirties the repo it is shooting:
+#     every PNG it writes is a modified file in the next frame, so the source
+#     control badge ticked up by one per palette and the GIF showed a counter.
+#     The helper supplies a fixed count instead, which keeps a badge in the shot.
 #
 # Requires: Xvfb, ImageMagick (import, magick), code. ffmpeg for the GIF.
 set -euo pipefail
@@ -60,13 +64,14 @@ mkdir -p "$TMP/user/User" "$TMP/ext"
 # --- the look of the shot ----------------------------------------------------
 cat > "$TMP/user/User/settings.json" <<JSON
 {
-  "workbench.colorTheme": "CRT Amber",
+  "workbench.colorTheme": "Default Dark Modern",
   "workbench.iconTheme": null,
   "terminal.integrated.shellIntegration.decorationsEnabled": "never",
   "chat.disableAIFeatures": true,
   "workbench.welcomePage.walkthroughs.openOnInstall": false,
   "editor.fontFamily": "'Cascadia Mono NF', 'DejaVu Sans Mono', monospace",
   "editor.fontSize": 14,
+  "editor.cursorBlinking": "solid",
   "terminal.integrated.fontSize": 13,
   "security.workspace.trust.enabled": false,
   "workbench.startupEditor": "none",
@@ -79,8 +84,7 @@ cat > "$TMP/user/User/settings.json" <<JSON
   "extensions.ignoreRecommendations": true,
   "window.commandCenter": false,
   "explorer.compactFolders": false,
-  "git.openRepositoryInParentFolders": "never",
-  "git.blame.statusBarItem.enabled": false,
+  "git.enabled": false,
   "files.exclude": {
     "**/.git": true, "**/.claude": true, "**/.vscode-test": true,
     "**/node_modules": true, "**/out": true, "**/build": true, "**/legacy": true
@@ -123,6 +127,8 @@ exports.activate = async function () {
     // chat bar has to be closed rather than configured away.
     await vscode.commands.executeCommand('workbench.action.closeAuxiliaryBar').then(undefined, () => {});
 
+    vscode.scm.createSourceControl('shot', 'Shot').count = 3;
+
     const t = vscode.window.createTerminal({
         name: 'crt',
         cwd: vscode.workspace.rootPath,
@@ -151,9 +157,11 @@ echo "==> starting X server on $DISP (${W}x${H})"
 sleep 2
 XVFB_PID=$(pgrep -f "Xvfb $DISP" | head -1)
 
-echo "==> installing $(ls build/*.vsix | head -1)"
+# Named from the manifest: build/ keeps the packages of earlier versions too.
+VSIX=build/$(node -p "const p = require('./package.json'); p.name + '-' + p.version").vsix
+echo "==> installing $VSIX"
 DISPLAY=$DISP code --user-data-dir "$TMP/user" --extensions-dir "$TMP/ext" \
-    --install-extension "$(ls build/*.vsix | head -1)" >/dev/null 2>&1
+    --install-extension "$VSIX" >/dev/null 2>&1
 
 echo "==> launching"
 ( env -u WAYLAND_DISPLAY DISPLAY=$DISP \
@@ -166,15 +174,29 @@ echo "==> launching"
 # Wait for the frame to stop changing rather than guessing a duration: capture
 # every 1.5s and compare ImageMagick signatures. Startup, theme switches and the
 # terminal all settle the same way, so the same helper covers every wait.
+#
+#   settle <tries> [signature]
+#
+# With a signature, the frame must also differ from it, so a theme switch that
+# has not painted yet is not mistaken for a settled one. Without one this is the
+# startup wait, where a color count tells the workbench from a blank window. The
+# count cannot be used for the switches: Gray and Paper never reach it.
 settle() {
-    local last="" sig n=0
-    while [ $n -lt ${2:-30} ]; do
+    local last="" sig n=0 tries=${1:-30} before=${2:-}
+    while [ $n -lt "$tries" ]; do
         sleep 1.5; n=$((n + 1))
         DISPLAY=$DISP import -window root "$TMP/probe.png" 2>/dev/null || continue
         sig=$(magick identify -format '%#' "$TMP/probe.png")
-        [ "$sig" = "$last" ] && [ "$(magick identify -format '%k' "$TMP/probe.png")" -gt 500 ] && return 0
+        if [ "$sig" = "$last" ]; then
+            if [ -n "$before" ]; then
+                [ "$sig" != "$before" ] && return 0
+            elif [ "$(magick identify -format '%k' "$TMP/probe.png")" -gt 500 ]; then
+                return 0
+            fi
+        fi
         last=$sig
     done
+    echo "    warning: the frame did not settle in $tries tries" >&2
 }
 
 echo -n "==> waiting for workbench"
@@ -184,6 +206,8 @@ echo " ok"
 THEMES=$(node -p "require('./package.json').contributes.themes.map(t=>t.label).join('\n')")
 [ $# -gt 0 ] && THEMES=$(echo "$THEMES" | grep -i "$1")
 
+# The window starts on a theme that is not ours, so even the first is a change.
+SHOWN=$(magick identify -format '%#' "$TMP/probe.png")
 IFS=$'\n'
 for theme in $THEMES; do
     slug=$(echo "$theme" | sed 's/^CRT //; s/ /-/g' | tr '[:upper:]' '[:lower:]')
@@ -193,9 +217,9 @@ p, theme = sys.argv[1], sys.argv[2]
 s = json.load(open(p)); s['workbench.colorTheme'] = theme
 json.dump(s, open(p, 'w'), indent=2)
 PY
-    sleep 1
-    settle 8
+    settle 8 "$SHOWN"
     DISPLAY=$DISP import -window root "$TMP/raw.png"
+    SHOWN=$(magick identify -format '%#' "$TMP/raw.png")
     magick "$TMP/raw.png" -trim +repage -strip "$OUT/$slug.png"
     printf '    %-12s -> %s\n' "$theme" "$OUT/$slug.png"
 done
