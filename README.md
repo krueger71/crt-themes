@@ -80,10 +80,10 @@ thx!
 
 ## Release Notes
 
-### [1.0.0] - 2026-12-09
+### [1.0.0] - 2026-12-29
 
 The first stable release since 0.5.2, including everything from the 0.9.0
-pre-release. Updated for VS Code 1.150: the modern UI, now on by default, is
+pre-release. Updated for VS Code 1.151: the modern UI, now on by default, is
 fully themed, including both editor tab styles and the new chat and agent
 surfaces. CRT Paper's status bar, buttons and badges are also lighter.
 

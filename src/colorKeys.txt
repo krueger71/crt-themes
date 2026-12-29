@@ -1,5 +1,5 @@
-// VS Code workbench color tokens — 1007 keys (11 deprecated keys skipped)
-// VS Code 1.150.0, generated 2026-12-09T17:11:32.055Z by `npm run extract-color-keys`
+// VS Code workbench color tokens — 1008 keys (11 deprecated keys skipped)
+// VS Code 1.151.1, generated 2026-12-29T10:33:30.116Z by `npm run extract-color-keys`
 // [translucent] marks a key VS Code requires to have an alpha below full. The build warns about a solid value on one.
 
 actionBar.toggledBackground                                  // Background color for toggled action items in action bar.
@@ -220,7 +220,7 @@ editor.findMatchBorder                                       // Border color of 
 editor.findMatchForeground                                   // Text color of the current search match.
 editor.findMatchHighlightBackground                          // [translucent] Color of the other search matches. The color must not be opaque so as not to hide underlying decorations.
 editor.findMatchHighlightBorder                              // Border color of the other search matches.
-editor.findMatchHighlightForeground                          // [translucent] Foreground color of the other search matches.
+editor.findMatchHighlightForeground                          // Foreground color of the other search matches.
 editor.findRangeHighlightBackground                          // [translucent] Color of the range limiting the search. The color must not be opaque so as not to hide underlying decorations.
 editor.findRangeHighlightBorder                              // [translucent] Border color of the range limiting the search. The color must not be opaque so as not to hide underlying decorations.
 editor.focusedStackFrameHighlightBackground                  // Background color for the highlight of line at focused stack frame position.
@@ -371,6 +371,7 @@ editorMultiCursor.primary.foreground                         // Color of the pri
 editorMultiCursor.secondary.background                       // The background color of secondary editor cursors when multiple cursors are present. Allows customizing the color of a character overlapped by a block cursor.
 editorMultiCursor.secondary.foreground                       // Color of secondary editor cursors when multiple cursors are present.
 editorOverviewRuler.addedForeground                          // Overview ruler marker color for added content.
+editorOverviewRuler.agentFeedbackForeground                  // Editor overview ruler decoration color for agent feedback. This color should be opaque.
 editorOverviewRuler.background                               // Background color of the editor overview ruler.
 editorOverviewRuler.border                                   // Color of the overview ruler border.
 editorOverviewRuler.bracketMatchForeground                   // Overview ruler marker color for matching brackets.

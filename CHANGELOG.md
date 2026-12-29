@@ -1,12 +1,12 @@
 # Change Log
 
-## [1.0.0] - 2026-12-09
+## [1.0.0] - 2026-12-29
 
 The first stable release since 0.5.2. It includes everything from the 0.9.0
 pre-release below, so if you are coming from 0.5.2, the look of every theme
 changes: see 0.9.0 for the rewrite itself.
 
-Updated for VS Code 1.150, adding the 69 color keys introduced since 1.131.
+Updated for VS Code 1.151, adding the 70 color keys introduced since 1.131.
 
 - The modern UI, which VS Code now turns on by default, is fully themed: the
   floating panels and side bars and the shell around them, the activity bar,

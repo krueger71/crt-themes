@@ -282,7 +282,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'editor.findMatchForeground': 'fgSecondary',
     'editor.findMatchHighlightBackground': 'alphaMid',
     'editor.findMatchHighlightBorder': null,
-    'editor.findMatchHighlightForeground': null, // must be translucent; unset falls back to monochrome fg
+    'editor.findMatchHighlightForeground': null, // unset falls back to monochrome fg
     'editor.findRangeHighlightBackground': 'alphaFaint',
     'editor.findRangeHighlightBorder': 'alphaMid', // must be translucent
     'editor.focusedStackFrameHighlightBackground': 'alphaStrong',
@@ -462,6 +462,7 @@ export const workbenchClassification: Record<string, TokenName | null> = {
     'editorMultiCursor.secondary.foreground': 'fgSecondary',
     // editorOverviewRuler
     'editorOverviewRuler.addedForeground': 'alphaStrong',
+    'editorOverviewRuler.agentFeedbackForeground': 'alphaStrong',
     'editorOverviewRuler.background': null,
     'editorOverviewRuler.border': 'borderSubtle',
     'editorOverviewRuler.bracketMatchForeground': 'alphaStrong',
