@@ -164,7 +164,7 @@
     "@types/node": "^24.19.4",
     "@types/vscode": "~1.115.0",
     "@vscode/test-cli": "^0.0.16",
-    "@vscode/test-electron": "^3.1.0",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
     "eslint": "^10.16.0",
     "typescript": "^6.0.3",
