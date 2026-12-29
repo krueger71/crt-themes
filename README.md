@@ -85,7 +85,8 @@ thx!
 The first stable release since 0.5.2, including everything from the 0.9.0
 pre-release. Updated for VS Code 1.151: the modern UI, now on by default, is
 fully themed, including both editor tab styles and the new chat and agent
-surfaces. CRT Paper's status bar, buttons and badges are also lighter.
+surfaces. CRT Paper's status bar, buttons and badges are also lighter, and CRT
+Custom starts out as white on blue.
 
 ### [0.9.0] - 2026-08-01
 
