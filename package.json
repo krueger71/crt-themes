@@ -41,8 +41,8 @@
       },
       "CRT Custom": {
         "type": "dark",
-        "fg": "#fecc02",
-        "bg": "#006aa7"
+        "fg": "#ffffff",
+        "bg": "#0055aa"
       },
       "CRT Gray": {
         "type": "dark",
@@ -84,13 +84,13 @@
         "crt-themes.background": {
           "type": "string",
           "format": "color-hex",
-          "default": "#006aa7",
+          "default": "#0055aa",
           "description": "Background color for CRT Custom theme. Run \"CRT Themes: Modify custom theme\" to apply it — editing this value on its own does not restyle anything."
         },
         "crt-themes.foreground": {
           "type": "string",
           "format": "color-hex",
-          "default": "#fecc02",
+          "default": "#ffffff",
           "description": "Foreground color for CRT Custom theme. Run \"CRT Themes: Modify custom theme\" to apply it — editing this value on its own does not restyle anything."
         }
       }

@@ -23,6 +23,8 @@ Updated for VS Code 1.151, adding the 70 color keys introduced since 1.131.
   mid-gray instead of nearly black, and badges step down with them. This applies
   to any light color pair, including one picked for CRT Custom. The dark themes
   do not change.
+- CRT Custom starts out as white on blue, after Amiga Workbench, instead of
+  yellow on blue. Colors you have already picked are kept.
 
 ## [0.9.0] - 2026-08-01
 
